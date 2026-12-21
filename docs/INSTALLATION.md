@@ -21,8 +21,18 @@ python src/main.py
 DeepFace may download model weights on the first run. Exact original dependency versions are unavailable. Camera index can be changed with `--camera 1`.
 
 ## Optional Arduino demonstration
-Use an Arduino UNO, USB cable, LEDs, three 220-ohm resistors, breadboard and jumper wires. With power disconnected, connect LED anodes via resistors to the reference sketch pins (green D2, yellow D3, red D4) and connect cathodes to GND. Check actual wiring before powering; these are reconstructed defaults.
+Use an Arduino UNO, USB cable, LEDs, three 220-ohm resistors, breadboard and jumper wires. The recovered original sketch defines these pins:
 
-Upload `arduino/atm_led_alert.ino` through Arduino IDE. Close its serial monitor before running Python. Find the correct port in Device Manager and run `python src/main.py --serial-port COM3`, replacing COM3 as necessary. On exit, the new reference sketch supports command O to turn all indicators off. Do not treat it as a fail-safe device.
+| LED | Original sketch pin |
+|---|---|
+| Red | D8 |
+| Yellow | D9 |
+| Green | D10 |
+
+With power disconnected, connect LED anodes via resistors to the original sketch pins and connect cathodes to GND. Check actual wiring before powering; this pin mapping was recovered from code, not a verified wiring photograph.
+
+Open and upload [the original sketch](../arduino/sketch_jun19a/sketch_jun19a.ino) through Arduino IDE. Close its serial monitor before running Python. Find the correct port in Device Manager and run `python src/main.py --serial-port COM3`, replacing COM3 as necessary. Both sketches use 9600 baud and accept R, Y and G. The original clears all three LEDs on any other character, including O. Do not treat either sketch as a fail-safe device.
+
+Alternatively, the [reconstructed reference sketch](../arduino/atm_led_alert.ino) uses green D2, yellow D3 and red D4. Use the pins corresponding to whichever sketch you upload; the two pin mappings are different.
 
 Use only in a controlled educational setting, with consent. Hardware operation and model setup must be tested locally.

@@ -49,13 +49,13 @@ Python, OpenCV, DeepFace, PySerial, Arduino C++ and serial communication.
 
 ## Original project and validation
 
-The course-project source was recovered from the student's laptop in December 2026. All six original Python files are preserved in [original/](original/README.md).
+The course-project source was recovered from the student's laptop in December 2026. All six original Python files are preserved in [original/](original/README.md). The original Arduino sketch was also recovered from the student's Arduino sketchbook and is preserved at [arduino/sketch_jun19a/sketch_jun19a.ino](arduino/sketch_jun19a/sketch_jun19a.ino).
 
 - `stable_emotion_demo.py` is the latest file by modification time in the recovered archive and implements webcam model labels, rolling prediction history, G/Y/R LED commands, manual simulated alerts and a Windows beep.
 - `emergency_demo.py` and `gesture_test.py` contain experimental MediaPipe hand tracking and gesture logic. These are retained as experiments; the separate gesture-based desktop screen-control project has not been recovered.
 - The maintained portfolio version adapts the webcam-to-LED demo, adds hardware-free simulation, an explicit unknown state and automated decision-logic tests.
-- The original Arduino sketch and physical test evidence remain unavailable. The reference Arduino sketch is reconstructed from the documented serial protocol.
-- All six recovered Python files were checked for syntax; the maintained decision logic was tested without hardware. Webcam, model and Arduino integration have not been freshly validated in this environment.
+- The original Arduino sketch uses USB serial at 9600 baud, mapping R to red (D8), Y to yellow (D9), and G to green (D10). Any other character, including O, clears all three LEDs. The reconstructed reference sketch remains available as a separate alternative. The student reports setting up Arduino with a laptop during the course; no physical test record has been supplied.
+- All six recovered Python files were checked for syntax; the maintained decision logic was tested without hardware. The original Arduino sketch's command logic was checked with a simulated serial and GPIO interface. Webcam, model and physical Arduino integration have not been freshly validated in this environment; no board-specific compilation was performed.
 
 ## Privacy and limitations
 
@@ -65,7 +65,7 @@ Facial-expression model labels cannot establish a person's emotions, distress, d
 
 ```
 src/         Python webcam demo, simulation and decision logic
-arduino/     Reference LED receiver sketch
+arduino/     Original and reconstructed reference LED receiver sketches
 tests/       Hardware-independent tests
 docs/        Setup and project recovery notes
 original/    Six unchanged course-project Python scripts

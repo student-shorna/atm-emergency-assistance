@@ -13,4 +13,6 @@ These six Python files were recovered from the student's local course-project fo
 
 The original alert messages are demonstrations, even when their wording sounds like a real police or bank notification. There is no network call to emergency services or financial institutions. The archive has not been freshly run with a physical camera or Arduino. Use the maintained `src/main.py` for the portfolio demo. The separate gesture-based screen-control project is not evidenced by these six files; the archived gesture scripts do not implement desktop screen control.
 
+The [recovered original Arduino sketch](../arduino/sketch_jun19a/sketch_jun19a.ino) is preserved separately in `arduino/`. Its serial commands match the latest recovered Python demo.
+
 If exploring the archived scripts, use a separate environment and see `../requirements-legacy.txt`. Their exact original dependency versions are unknown; MediaPipe's historical `solutions` API may require a compatible older release.
