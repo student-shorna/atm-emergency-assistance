@@ -1,0 +1,4 @@
+# Optional dependencies for the archived experiments; exact original versions unknown.
+-r requirements.txt
+numpy
+mediapipe

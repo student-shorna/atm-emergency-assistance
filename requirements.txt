@@ -1,0 +1,4 @@
+# Recommended runtime: Python 3.10 on Windows
+opencv-python
+deepface
+pyserial
